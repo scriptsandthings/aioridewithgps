@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=84.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aioridewithgps"
+version = "0.1.7"
+description = "Async Python client for the Ride with GPS API"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "scriptsandthings" }]
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp>=3.14",
+]
+keywords = ["ridewithgps", "ride with gps", "cycling", "gps", "asyncio", "aiohttp", "home-assistant"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=9.2",
+    "pytest-asyncio>=1.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/scriptsandthings/aioridewithgps"
+Source = "https://github.com/scriptsandthings/aioridewithgps"
+Issues = "https://github.com/scriptsandthings/aioridewithgps/issues"
+Changelog = "https://github.com/scriptsandthings/aioridewithgps/releases"
+Documentation = "https://ridewithgps.com/api/v1/doc"
+
+[tool.setuptools.packages.find]
+include = ["aioridewithgps*"]
+
+[tool.setuptools.package-data]
+aioridewithgps = ["py.typed"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+asyncio_default_test_loop_scope = "function"
+filterwarnings = ["error"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["aioridewithgps"]
